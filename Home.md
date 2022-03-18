@@ -1,3 +1,3 @@
 Welcome to the translate.nvim wiki!
 
-- [Chinese configuration](./Chinese configuration.md)
+- [Chinese configuration](https://github.com/uga-rosa/translate.nvim/wiki/Chinese-configuration)
