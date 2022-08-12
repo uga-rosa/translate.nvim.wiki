@@ -1,53 +1,45 @@
-This is definitely the most convenient plugin I've ever used on neovim, I use translate-shell for translation.
+For Chinese users who use `translate-shell` to translate, some special characters may not be translated successfully.
 
-It is very powerful, as described in the README, it can get translation results in many ways.
-
-For me, there is no problem with [#5](https://github.com/uga-rosa/translate.nvim/issues/5) when translating between English and Chinese.
-
-Here we mainly explain how to get translation in VISUAL mode.
-
-The default is to split multiple lines according to the end-of-sentence symbol. It supports all modes, if your native language ending symbol is not provided to the plugin, it will cause inaccurate multi-line splitting, if so, you can file an issue or pr. 
-
-If you want to translate all the results into one line，You can configure it like this:
+You can define `hooks function` to handle them:
 
 ```
-local options = {
-    default = {
-        command = "translate_shell",
-        output = "floating",
-        parse_before = "trim",
-        parse_after = "oneline",
-    },
-    preset = {
-        output = {
-            split = {
-                min_size = 8
-            }
-        }
-    }
+local replace_char = {
+    ["u003d"] = "=",
+    ["＃"] = "#",
 }
 
-require("translate").setup(options)
-```
-
-If you want to display all translation results in line number and indentation before translation (currently it is not for floating)，You can set it like below，This is also my configuration:
-
-```
-local options = {
-    default = {
-        command = "translate_shell",
-        output = "floating",
-        parse_after = "no_handle",
-        parse_before = "trim",
-    },
-    preset = {
-        output = {
-            split = {
-                min_size = 8
-            }
-        }
+require("translate").setup({
+        default = {
+            command = "translate_shell",
+            output = "floating",
+            parse_before = "trim",
+            parse_after = "replace_symbols",
+        },
+        preset = {
+            output = {
+                split = {
+                    min_size = 8,
+                },
+                floating = {
+                    border = "single",
+                },
+            },
+        },
+        parse_after = {
+            replace_symbols = {
+                cmd = function(lines_tab)
+                    -- replace some special symbols
+                    for i, line in ipairs(lines_tab) do
+                        for char, rep in pairs(replace_char) do
+                            if line:match(char) then
+                                lines_tab[i] = line:gsub(char, rep)
+                            end
+                        end
+                    end
+                    return lines_tab
+                end,
+            },
+        },
     }
-}
-
-require("translate").setup(options)
+)
 ```
