@@ -1,6 +1,6 @@
 Keep original line breaks
 
-The default parse_before/natural is primarily concerned with proper translation of multi-line natural language. If you wish to respect the line breaks in the original text, use `trim` or `no_handle`.
+The default `parse_before/natural` is primarily concerned with proper translation of multi-line natural language. If you wish to respect the line breaks in the original text, use `trim` or `no_handle`.
 
 ```
 require("translate").setup({
