@@ -1,5 +1,3 @@
-Keep original line breaks
-
 The default `parse_before/natural` was created primarily for proper translation of multi-line natural language.
 For example, `natural` is better suited for reading [LICENSE](https://github.com/uga-rosa/translate.nvim/blob/main/LICENSE), but `trim` may be better suited for reading source code comments.
 
